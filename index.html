@@ -4,7 +4,9 @@
 
 * { box-sizing: border-box; margin: 0px; padding: 0px; }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); font-family: var(--sans-cn); font-weight: 300; line-height: 1.6; overflow-x: hidden; font-feature-settings: "palt"; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans-cn); font-weight: 300; line-height: 1.6; overflow-x: hidden; font-feature-settings: "palt"; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+.mobile-cta { display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--accent); color: var(--bg); font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; padding: 14px 22px; border-radius: 999px; text-decoration: none; z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.4s ease, transform 0.4s ease; box-shadow: 0 12px 32px rgba(0,0,0,0.55); font-weight: 500; text-transform: uppercase; white-space: nowrap; }
+.mobile-cta.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
 body::before { content: ""; position: fixed; inset: 0px; pointer-events: none; z-index: 1000; opacity: 0.04; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
 ::selection { background: var(--accent); color: var(--bg); }
 .container { max-width: 1280px; margin: 0px auto; padding: 0px 48px; }
@@ -158,7 +160,92 @@ footer { padding: 80px 0px 60px; border-top: 1px solid var(--line); background: 
   .footer-grid { grid-template-columns: 1fr; gap: 24px; text-align: left; }
   .footer-end { text-align: left; }
 }
-@media (max-width: 640px) { .image-types { grid-template-columns: 1fr; } }</style>
+@media (max-width: 768px) {
+  section { padding: 64px 0; }
+  .container { padding: 0 20px; }
+  .section-header { margin-bottom: 48px; }
+  .section-desc { font-size: 16px; line-height: 1.75; }
+  .topbar { font-size: 10px; padding: 0 16px; height: 28px; letter-spacing: 0.04em; }
+  .topbar > div:last-child { display: none; }
+  .topbar .left { gap: 14px; }
+  .hero { padding: 88px 0 56px; min-height: auto; }
+  .hero h1 { letter-spacing: -0.025em; line-height: 0.95; margin-bottom: 20px; }
+  .hero-meta { font-size: 10px; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; padding-bottom: 12px; }
+  .hero-sub { font-size: 17px; max-width: none; margin-bottom: 32px; line-height: 1.55; }
+  .hero-side .value { font-size: 22px; margin-bottom: 14px; }
+  .hero-side .value.cn { font-size: 17px; line-height: 1.45; }
+  .hero-side .label { font-size: 9px; margin-bottom: 6px; letter-spacing: 0.18em; }
+  .hero-decoration { bottom: 40px; }
+  .status-quote { margin-bottom: 48px; line-height: 1.25; }
+  .status-item { padding: 28px 24px; }
+  .status-item .num { font-size: 60px; }
+  .status-item .num small { font-size: 24px; }
+  .status-item .label { font-size: 17px; }
+  .status-item .stage { font-size: 9px; }
+  .flow-row { padding: 24px 0; gap: 10px; }
+  .flow-num { font-size: 10px; padding-top: 0; }
+  .flow-stage { font-size: 20px; }
+  .flow-stage small { font-size: 9px; }
+  .flow-content { font-size: 14px; line-height: 1.75; }
+  .tool-cat { padding: 36px 28px; min-height: auto; }
+  .tool-cat .cat-num { font-size: 36px; margin-bottom: 16px; }
+  .tool-cat .cat-title { font-size: 26px; }
+  .tool-cat .cat-icon { top: 24px; right: 24px; font-size: 10px; }
+  .tool-cat .cat-desc { font-size: 13px; }
+  .image-card { padding: 24px 20px; min-height: auto; }
+  .image-card .ic-num { margin-bottom: 20px; }
+  .image-card .ic-name { font-size: 19px; }
+  .image-card .ic-desc { font-size: 13px; }
+  .precision-side { padding: 32px 24px; }
+  .precision-side .ps-title { font-size: 22px; }
+  .precision-side .ps-mode { font-size: 10px; }
+  .keyword-section { padding: 88px 0; }
+  .keyword-intro { margin-bottom: 64px; }
+  .keyword-intro .label { font-size: 10px; padding: 5px 12px; }
+  .keyword-intro p { font-size: 16px; padding: 0 4px; line-height: 1.85; }
+  .keyword-block { margin-bottom: 64px; }
+  .keyword-header { padding-bottom: 24px; margin-bottom: 32px; gap: 20px; }
+  .kw-num { font-size: 100px; }
+  .kw-num small { font-size: 18px; }
+  .kw-acronym { font-size: clamp(40px, 12vw, 104px); letter-spacing: -0.03em; }
+  .kw-fullname { font-size: 16px; }
+  .kw-stage { font-size: 10px; }
+  .kw-explanation p { font-size: 15px; line-height: 1.85; }
+  .kw-explanation .why { font-size: 19px; padding-left: 16px; line-height: 1.5; }
+  .kw-prompt-box { padding: 20px !important; }
+  .kw-prompt-box .code { font-size: 11px; line-height: 1.7; }
+  .kw-prompt-box::before { font-size: 9px; left: 16px; padding: 0 8px; }
+  .future-section { padding: 80px 0; }
+  .future-headline { font-size: clamp(32px, 8vw, 72px); }
+  .role-shift { padding: 40px 24px; margin-top: 48px; }
+  .role-shift .rs-state { font-size: 26px; }
+  .role-shift .rs-state .cn { font-size: 18px; }
+  footer { padding: 56px 0 40px; }
+  .footer-mark { font-size: 22px; }
+  .footer-mark .cn { font-size: 15px; }
+  .wall-of-reports .image-card:nth-child(n+4) { display: none; }
+  #copyBtn { padding: 12px 20px !important; font-size: 12px !important; }
+  .repo-link { font-size: 18px !important; word-break: break-all; line-height: 1.4; }
+  #promptText { font-size: 11px !important; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: clamp(48px, 14.5vw, 156px); }
+  .section-title { font-size: clamp(30px, 8.5vw, 72px); }
+  .status-quote { font-size: clamp(26px, 7.2vw, 64px); }
+  .status-quote .cn { font-size: clamp(20px, 5.6vw, 48px); }
+  .kw-num { font-size: 84px; }
+  .kw-acronym { font-size: clamp(36px, 13vw, 104px); }
+  .container { padding: 0 18px; }
+  section { padding: 56px 0; }
+  .section-header { margin-bottom: 36px; }
+  .keyword-section { padding: 72px 0; }
+}
+@media (max-width: 640px) { .image-types { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .mobile-cta { transition: none; }
+}</style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>鏟屎官生存報告 v2026 — 貓主子治理術</title>
@@ -749,7 +836,7 @@ footer { padding: 80px 0px 60px; border-top: 1px solid var(--line); background: 
   </div>
 </section>
 
-<section style="padding: 140px 0; background: var(--bg-card); border-top: 1px solid var(--line);">
+<section id="join-the-council" style="padding: 140px 0; background: var(--bg-card); border-top: 1px solid var(--line);">
   <div class="container">
     <div class="section-header" data-reveal="">
       <div class="section-num">§ 07 / JOIN THE COUNCIL</div>
@@ -814,7 +901,7 @@ footer { padding: 80px 0px 60px; border-top: 1px solid var(--line); background: 
 
     <div data-reveal="">
       <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 24px;">▼ Wall of Reports · 投稿牆</div>
-      <div class="image-types">
+      <div class="image-types wall-of-reports">
         <div class="image-card">
           <div class="ic-num">FILE 0007</div>
           <div class="ic-name">貓主子治理術</div>
@@ -855,7 +942,7 @@ footer { padding: 80px 0px 60px; border-top: 1px solid var(--line); background: 
 
     <div data-reveal="" style="margin-top: 64px; padding: 40px; border: 1px solid var(--accent); background: rgba(255, 107, 53, 0.04); text-align: center;">
       <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 16px; text-transform: uppercase;">REPO · 原始檔可 FORK 共創</div>
-      <a href="https://github.com/timliao1200/absurd-reports" target="_blank" style="font-family: var(--display); font-style: italic; font-size: 28px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 4px;">github.com/timliao1200/absurd-reports →</a>
+      <a class="repo-link" href="https://github.com/timliao1200/absurd-reports" target="_blank" style="font-family: var(--display); font-style: italic; font-size: 28px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 4px;">github.com/timliao1200/absurd-reports →</a>
       <p style="font-family: var(--serif-cn); font-size: 14px; color: var(--ink-muted); margin-top: 20px; line-height: 1.7;">
         做完你的版本後，Pull Request 投稿，或在 Threads / Facebook 加上 <strong style="color:var(--accent);">#瞎編報告2026</strong> 讓我們找到你。
       </p>
@@ -895,6 +982,8 @@ footer { padding: 80px 0px 60px; border-top: 1px solid var(--line); background: 
   </div>
 </footer>
 
+<a class="mobile-cta" id="mobileCta" href="#join-the-council">▸ JOIN THE COUNCIL</a>
+
 <script>
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -906,6 +995,22 @@ footer { padding: 80px 0px 60px; border-top: 1px solid var(--line); background: 
   }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
 
   document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+  // Mobile sticky CTA — show after hero is out of view, hide when §07 in view
+  const cta = document.getElementById('mobileCta');
+  const heroEl = document.querySelector('.hero');
+  const joinEl = document.getElementById('join-the-council');
+  let pastHero = false, inJoin = false;
+  const syncCta = () => {
+    if (pastHero && !inJoin) cta.classList.add('show');
+    else cta.classList.remove('show');
+  };
+  if (heroEl) new IntersectionObserver((entries) => {
+    entries.forEach(e => { pastHero = !e.isIntersecting; syncCta(); });
+  }, { threshold: 0.05 }).observe(heroEl);
+  if (joinEl) new IntersectionObserver((entries) => {
+    entries.forEach(e => { inJoin = e.isIntersecting; syncCta(); });
+  }, { threshold: 0.05 }).observe(joinEl);
 
   function copyPrompt() {
     const text = document.getElementById('promptText').innerText;
