@@ -1,0 +1,928 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+:root { --bg: #0E0D0B; --bg-soft: #16140F; --bg-card: #1A1814; --ink: #F2EBDD; --ink-soft: #C9C0AE; --ink-muted: #7A7261; --accent: #FF6B35; --accent-soft: #D2451E; --secondary: #7FB069; --line: #2A2620; --line-strong: #4A3F30; --display: 'Fraunces', 'Noto Serif TC', serif; --serif-cn: 'Noto Serif TC', serif; --sans-cn: 'Noto Sans TC', sans-serif; --mono: 'JetBrains Mono', monospace; }
+
+* { box-sizing: border-box; margin: 0px; padding: 0px; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans-cn); font-weight: 300; line-height: 1.6; overflow-x: hidden; font-feature-settings: "palt"; }
+body::before { content: ""; position: fixed; inset: 0px; pointer-events: none; z-index: 1000; opacity: 0.04; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+::selection { background: var(--accent); color: var(--bg); }
+.container { max-width: 1280px; margin: 0px auto; padding: 0px 48px; }
+section { position: relative; padding: 120px 0px; }
+section + section { border-top: 1px solid var(--line); }
+.topbar { position: fixed; top: 0px; left: 0px; right: 0px; height: 32px; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0px 24px; z-index: 100; font-family: var(--mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 0.05em; }
+.topbar .left { display: flex; gap: 24px; }
+.topbar .dot { color: var(--accent); }
+.hero { min-height: 100vh; padding: 140px 0px 80px; display: flex; align-items: center; position: relative; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; width: 100%; }
+.hero-meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-muted); display: flex; gap: 24px; margin-bottom: 56px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.hero-meta span:first-child { color: var(--accent); }
+.hero h1 { font-family: var(--display); font-weight: 300; font-size: clamp(64px, 9.5vw, 156px); line-height: 0.92; letter-spacing: -0.04em; font-style: italic; margin-bottom: 24px; }
+.hero h1 .accent { color: var(--accent); font-style: normal; }
+.hero h1 .cn { font-family: var(--serif-cn); font-style: normal; font-weight: 500; }
+.hero-sub { font-family: var(--serif-cn); font-size: clamp(20px, 2vw, 28px); color: var(--ink-soft); line-height: 1.5; max-width: 480px; margin-bottom: 48px; }
+.hero-side { text-align: right; align-self: end; }
+.hero-side .label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); display: block; margin-bottom: 8px; }
+.hero-side .value { font-family: var(--display); font-size: 32px; font-weight: 400; margin-bottom: 24px; color: var(--ink); letter-spacing: -0.01em; }
+.hero-side .value.cn { font-family: var(--serif-cn); font-weight: 500; font-size: 24px; }
+.hero-decoration { position: absolute; bottom: 80px; left: 0px; right: 0px; height: 1px; background: var(--line); }
+.hero-decoration::before { content: ""; position: absolute; left: 48px; top: -3px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+.section-header { margin-bottom: 80px; display: grid; grid-template-columns: 80px 1fr; gap: 40px; align-items: start; }
+.section-num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--accent); padding-top: 12px; border-top: 1px solid var(--accent); }
+.section-title { font-family: var(--display); font-weight: 300; font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -0.02em; margin-bottom: 16px; }
+.section-title .cn { font-family: var(--serif-cn); font-weight: 500; }
+.section-title .it { font-style: italic; color: var(--accent); }
+.section-desc { font-family: var(--serif-cn); font-size: 18px; color: var(--ink-soft); max-width: 720px; line-height: 1.7; }
+.status-quote { font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(36px, 4.5vw, 64px); line-height: 1.15; letter-spacing: -0.02em; max-width: 1100px; margin-bottom: 80px; color: var(--ink); }
+.status-quote .cn { font-family: var(--serif-cn); font-style: normal; font-weight: 400; display: block; font-size: clamp(28px, 3.5vw, 48px); line-height: 1.4; margin-top: 16px; color: var(--ink-soft); }
+.status-quote .hl { color: var(--accent); font-style: normal; font-weight: 500; }
+.status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.status-item { padding: 40px 32px; border-right: 1px solid var(--line); position: relative; }
+.status-item:last-child { border-right: none; }
+.status-item .stage { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 24px; }
+.status-item .num { font-family: var(--display); font-size: 80px; font-weight: 300; line-height: 1; color: var(--accent); margin-bottom: 16px; letter-spacing: -0.03em; }
+.status-item .num small { font-size: 32px; color: var(--ink-soft); margin-left: 4px; }
+.status-item .label { font-family: var(--serif-cn); font-size: 18px; font-weight: 500; margin-bottom: 8px; }
+.status-item .desc { font-size: 14px; color: var(--ink-muted); line-height: 1.6; }
+.flow-map { display: grid; gap: 0px; border-top: 1px solid var(--line); }
+.flow-row { display: grid; grid-template-columns: 56px 220px 1fr 280px; gap: 32px; padding: 40px 0px; border-bottom: 1px solid var(--line); align-items: start; transition: background 0.3s; }
+.flow-row:hover { background: var(--bg-soft); }
+.flow-num { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 0.1em; padding-top: 4px; }
+.flow-stage { font-family: var(--serif-cn); font-size: 24px; font-weight: 500; color: var(--ink); line-height: 1.2; }
+.flow-stage small { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; color: var(--accent); margin-top: 6px; font-weight: 400; text-transform: uppercase; }
+.flow-content { font-family: var(--sans-cn); font-size: 15px; color: var(--ink-soft); line-height: 1.8; padding-top: 4px; }
+.flow-tools { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+.tool-tag { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border: 1px solid var(--line-strong); color: var(--ink); border-radius: 2px; letter-spacing: 0.02em; }
+.tool-tag.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 500; }
+.tools-quad { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.tool-cat { background: var(--bg); padding: 48px 40px; min-height: 280px; position: relative; transition: background 0.3s; }
+.tool-cat:hover { background: var(--bg-soft); }
+.tool-cat .cat-icon { position: absolute; top: 32px; right: 32px; font-family: var(--mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 0.15em; }
+.tool-cat .cat-num { font-family: var(--display); font-style: italic; font-weight: 300; font-size: 48px; color: var(--accent); line-height: 1; margin-bottom: 24px; }
+.tool-cat .cat-title { font-family: var(--serif-cn); font-size: 32px; font-weight: 500; margin-bottom: 12px; }
+.tool-cat .cat-desc { font-size: 14px; color: var(--ink-muted); margin-bottom: 32px; line-height: 1.7; }
+.tool-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-list .tool-tag { font-size: 13px; padding: 6px 14px; }
+.image-types { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.image-card { border: 1px solid var(--line); padding: 32px 24px; min-height: 280px; display: flex; flex-direction: column; transition: 0.3s; position: relative; }
+.image-card:hover { background: var(--bg-soft); border-color: var(--line-strong); transform: translateY(-4px); }
+.image-card .ic-num { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 32px; }
+.image-card .ic-name { font-family: var(--serif-cn); font-size: 22px; font-weight: 500; margin-bottom: 4px; line-height: 1.2; }
+.image-card .ic-en { font-family: var(--display); font-style: italic; font-size: 14px; color: var(--ink-muted); margin-bottom: 24px; }
+.image-card .ic-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.7; margin-bottom: auto; }
+.image-card .ic-tools { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 10px; color: var(--ink-muted); letter-spacing: 0.1em; }
+.precision-compare { display: grid; grid-template-columns: 1fr 80px 1fr; gap: 0px; align-items: stretch; }
+.precision-side { padding: 48px 40px; border: 1px solid var(--line); background: var(--bg-soft); position: relative; }
+.precision-side.high { background: var(--bg-card); }
+.precision-side .ps-mode { font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 24px; text-transform: uppercase; }
+.precision-side .ps-title { font-family: var(--serif-cn); font-size: 28px; font-weight: 500; margin-bottom: 16px; line-height: 1.3; }
+.precision-side .ps-input { padding: 16px 20px; background: var(--bg); border-left: 2px solid var(--accent); margin: 24px 0px; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+.precision-side .ps-input strong { color: var(--ink); font-weight: 500; display: block; margin-bottom: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; }
+.precision-side .ps-output { font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+.precision-divider { display: flex; align-items: center; justify-content: center; position: relative; }
+.precision-divider::before { content: ""; position: absolute; top: 50%; left: 0px; right: 0px; height: 1px; background: var(--line-strong); }
+.precision-divider span { background: var(--bg); padding: 8px 16px; font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.15em; z-index: 1; border: 1px solid var(--line-strong); border-radius: 2px; }
+.keyword-section { background: var(--bg); padding: 160px 0px; position: relative; }
+.keyword-intro { text-align: center; max-width: 900px; margin: 0px auto 120px; }
+.keyword-intro .label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.3em; color: var(--accent); margin-bottom: 32px; display: inline-block; padding: 6px 16px; border: 1px solid var(--accent); border-radius: 2px; text-transform: uppercase; }
+.keyword-intro h2 { font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(48px, 6vw, 96px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 24px; }
+.keyword-intro h2 .cn { font-family: var(--serif-cn); font-style: normal; font-weight: 500; display: block; font-size: 0.55em; color: var(--ink-soft); margin-top: 16px; letter-spacing: -0.01em; }
+.keyword-intro p { font-family: var(--serif-cn); font-size: 18px; color: var(--ink-soft); line-height: 1.8; max-width: 680px; margin: 0px auto; }
+.keyword-block { margin-bottom: 120px; padding: 0px; position: relative; }
+.keyword-block:last-child { margin-bottom: 0px; }
+.keyword-header { display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: end; padding-bottom: 32px; border-bottom: 1px solid var(--accent); margin-bottom: 48px; }
+.kw-num { font-family: var(--display); font-style: italic; font-weight: 300; font-size: 220px; line-height: 0.85; color: var(--accent); letter-spacing: -0.05em; }
+.kw-num small { font-size: 32px; color: var(--ink-muted); font-style: normal; font-family: var(--mono); margin-left: 8px; letter-spacing: 0.1em; }
+.kw-title-block { padding-bottom: 20px; }
+.kw-stage { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; }
+.kw-acronym { font-family: var(--display); font-weight: 700; font-size: clamp(56px, 7vw, 104px); letter-spacing: -0.02em; line-height: 1; margin-bottom: 12px; color: var(--ink); }
+.kw-fullname { font-family: var(--display); font-style: italic; font-size: 22px; color: var(--ink-soft); font-weight: 400; line-height: 1.3; }
+.kw-body { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.kw-explanation h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 16px; text-transform: uppercase; }
+.kw-explanation p { font-family: var(--serif-cn); font-size: 17px; line-height: 1.85; color: var(--ink-soft); margin-bottom: 24px; }
+.kw-explanation .why { font-family: var(--serif-cn); font-size: 24px; line-height: 1.5; color: var(--ink); font-weight: 500; padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 32px; }
+.kw-prompt-box { background: var(--bg-card); border: 1px solid var(--line-strong); padding: 32px; position: relative; }
+.kw-prompt-box::before { content: "FIELD MANUAL"; position: absolute; top: -10px; left: 24px; background: var(--bg); padding: 0px 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--accent); }
+.kw-prompt-box .label { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 0.1em; margin-bottom: 12px; }
+.kw-prompt-box .code { font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink); background: transparent; white-space: pre-wrap; word-break: break-word; }
+.kw-prompt-box .code .comment { color: var(--ink-muted); }
+.kw-prompt-box .code .key { color: var(--accent); }
+.kw-prompt-box .code .str { color: var(--secondary); }
+.kw-tip { margin-top: 24px; padding: 16px 20px; background: rgba(255, 107, 53, 0.06); border-left: 2px solid var(--accent); font-size: 14px; line-height: 1.7; color: var(--ink-soft); }
+.kw-tip strong { color: var(--accent); font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; display: block; margin-bottom: 6px; text-transform: uppercase; font-weight: 500; }
+.future-section { padding: 140px 0px; background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.future-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.future-headline { font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(40px, 5vw, 72px); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 32px; }
+.future-headline .cn { font-family: var(--serif-cn); font-style: normal; font-weight: 500; display: block; font-size: 0.6em; margin-top: 16px; color: var(--ink-soft); }
+.future-headline .hl { color: var(--accent); font-style: normal; }
+.future-points { display: flex; flex-direction: column; gap: 32px; }
+.future-point { padding: 24px 0px; border-bottom: 1px solid var(--line); }
+.future-point .fp-num { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 12px; }
+.future-point .fp-title { font-family: var(--serif-cn); font-size: 22px; font-weight: 500; margin-bottom: 12px; line-height: 1.4; }
+.future-point .fp-desc { font-size: 15px; color: var(--ink-soft); line-height: 1.8; }
+.role-shift { margin-top: 80px; padding: 64px 48px; border: 1px solid var(--line-strong); background: var(--bg); text-align: center; }
+.role-shift .rs-label { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 0.2em; margin-bottom: 32px; text-transform: uppercase; }
+.role-shift .rs-flow { display: grid; grid-template-columns: 1fr 80px 1fr; gap: 24px; align-items: center; max-width: 900px; margin: 0px auto; }
+.role-shift .rs-state { font-family: var(--display); font-style: italic; font-weight: 300; font-size: 36px; line-height: 1.2; letter-spacing: -0.01em; }
+.role-shift .rs-state .cn { font-family: var(--serif-cn); font-style: normal; font-weight: 500; display: block; font-size: 24px; margin-top: 8px; color: var(--ink-soft); }
+.role-shift .rs-state.future .cn { color: var(--accent); }
+.role-shift .rs-arrow { font-family: var(--display); font-style: italic; font-size: 48px; color: var(--accent); }
+footer { padding: 80px 0px 60px; border-top: 1px solid var(--line); background: var(--bg); }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; align-items: end; }
+.footer-mark { font-family: var(--display); font-style: italic; font-size: 28px; color: var(--ink); letter-spacing: -0.01em; }
+.footer-mark .cn { font-family: var(--serif-cn); font-style: normal; font-weight: 500; display: block; font-size: 18px; color: var(--ink-soft); margin-top: 4px; }
+.footer-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 0.1em; line-height: 2; }
+.footer-end { text-align: right; font-family: var(--display); font-style: italic; font-size: 14px; color: var(--ink-muted); }
+[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.8s, transform 0.8s; }
+[data-reveal].in { opacity: 1; transform: translateY(0px); }
+@media (max-width: 980px) {
+  .container { padding: 0px 24px; }
+  section { padding: 80px 0px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-side { text-align: left; }
+  .section-header { grid-template-columns: 1fr; gap: 16px; }
+  .status-grid { grid-template-columns: 1fr; }
+  .status-item { border-right: none; border-bottom: 1px solid var(--line); }
+  .status-item:last-child { border-bottom: none; }
+  .flow-row { grid-template-columns: 1fr; gap: 16px; padding: 32px 0px; }
+  .tools-quad { grid-template-columns: 1fr; }
+  .image-types { grid-template-columns: 1fr 1fr; }
+  .precision-compare { grid-template-columns: 1fr; }
+  .precision-divider { padding: 16px 0px; }
+  .keyword-header { grid-template-columns: 1fr; gap: 24px; }
+  .kw-num { font-size: 120px; }
+  .kw-body { grid-template-columns: 1fr; gap: 32px; }
+  .future-grid { grid-template-columns: 1fr; gap: 40px; }
+  .role-shift .rs-flow { grid-template-columns: 1fr; gap: 16px; }
+  .role-shift .rs-arrow { transform: rotate(90deg); }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; text-align: left; }
+  .footer-end { text-align: left; }
+}
+@media (max-width: 640px) { .image-types { grid-template-columns: 1fr; } }</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鏟屎官生存報告 v2026 — 貓主子治理術</title>
+<meta name="description" content="銀河系貓宇宙最高議會公開的人類治理田野手冊。家庭佔領現況、馴養人類流程地圖，與三個今晚回去就能用的關鍵指令。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="鏟屎官生存報告 v2026 — 貓主子治理術">
+<meta property="og:description" content="銀河系貓宇宙最高議會公開的人類治理田野手冊。三個指令、四大武器、五種喵聲。今晚回家就能用。">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="鏟屎官生存報告 v2026">
+<meta name="twitter:description" content="一份銀河貓議會解密的人類治理田野手冊。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐈‍⬛%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400&amp;family=JetBrains+Mono:wght@300;400;500;700&amp;family=Noto+Sans+TC:wght@300;400;500;700;900&amp;family=Noto+Serif+TC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="topbar">
+  <div class="left">
+    <span><span class="dot">●</span> FELINE × WORLD DOMINATION</span>
+    <span>FIELD_REPORT_v2026.05</span>
+  </div>
+  <div>GALACTIC FELINE COUNCIL / DECLASSIFIED</div>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div data-reveal="" class="in">
+        <div class="hero-meta">
+          <span>● 機密解密</span>
+          <span>FILE No. 0007</span>
+          <span>2026 / SPRING</span>
+        </div>
+        <h1>
+          貓 <span class="accent">×</span><br>
+          <span class="cn">人類治理</span><br>
+          <em>at Home.</em>
+        </h1>
+        <p class="hero-sub">
+          家庭佔領現況、馴養流程地圖，與三個今晚回去就能用的關鍵指令。
+        </p>
+      </div>
+      <div class="hero-side in" data-reveal="">
+        <span class="label">Speaker</span>
+        <div class="value cn">主子｜銀河系貓宇宙最高議會</div>
+        <span class="label">Topic</span>
+        <div class="value">How to Train Your Human</div>
+        <span class="label">Audience</span>
+        <div class="value cn">全人類（殘存組織）</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-decoration"></div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header" data-reveal="">
+      <div class="section-num">§ 01 / STATUS QUO</div>
+      <div>
+        <h2 class="section-title"><em class="it">Now,</em> <span class="cn">不是未來。</span></h2>
+        <p class="section-desc">先把一個誤會講清楚：貓不是「即將要統治人類」，而是早在西元前 7500 年就完成佈署，2026 年只是讓你終於意識到這件事。從你早上被踩臉叫醒，到半夜被監視看你打呼，每個環節都在貓的掌控之中。</p>
+      </div>
+    </div>
+
+    <div class="status-quote" data-reveal="">
+      <em>"The question is no longer</em> <span class="hl">whether</span> <em>cats rule,</em><br>
+      <em>but</em> <span class="hl">how long</span> <em>and</em> <span class="hl">how completely</span><em>."</em>
+      <span class="cn">問題早已不是「會不會被統治」，而是<span style="color:var(--accent);">「已經被統治多久、多徹底」</span>。</span>
+    </div>
+
+    <div class="status-grid" data-reveal="">
+      <div class="status-item">
+        <div class="stage">DAY OPS / 白班</div>
+        <div class="num">87<small>%</small></div>
+        <div class="label">沙發主權移交率</div>
+        <div class="desc">客廳主沙發 87% 時間屬於貓。剩下 13% 是貓暫時不在但隨時會回來，人類不得佔用。</div>
+      </div>
+      <div class="status-item">
+        <div class="stage">NIGHT OPS / 夜班</div>
+        <div class="num">95<small>%</small></div>
+        <div class="label">床鋪夜間佔領率</div>
+        <div class="desc">人類自願讓出 60×60 公分睡眠空間，並在貓踩臉時保持靜止不動。剩下 5% 是換床單那天。</div>
+      </div>
+      <div class="status-item">
+        <div class="stage">SUPPLY CHAIN / 補給</div>
+        <div class="num">138<small>%</small></div>
+        <div class="label">餵食決策權集中度</div>
+        <div class="desc">不只 100% 是因為貓還能控制人類「主動加買新口味」「半夜 3 點起來開罐」。供需體系完全反轉。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header" data-reveal="">
+      <div class="section-num">§ 02 / DOMESTICATION MAP</div>
+      <div>
+        <h2 class="section-title"><span class="cn">馴養人類流程</span><em class="it"> ×</em> Cat Map</h2>
+        <p class="section-desc">把一隻人類從「陌生兩腳獸」訓練成「合格罐頭調度員」要經過六個階段，每個階段對應的施壓工具都不同。同一個喵叫聲在不同階段，要設定的音調、力道、目標反應都不一樣。</p>
+      </div>
+    </div>
+
+    <div class="flow-map" data-reveal="">
+      <div class="flow-row">
+        <div class="flow-num">[01]</div>
+        <div class="flow-stage">凝視評估<small>Stare Assessment</small></div>
+        <div class="flow-content">先用沉默凝視 47 分鐘評估該人類的反應速度、心理素質、罐頭儲量。確認可訓練性後再進入下一階段。不可訓練者（過敏體質、追貓亂跑）直接列入黑名單。</div>
+        <div class="flow-tools">
+          <span class="tool-tag primary">雙眼</span>
+          <span class="tool-tag">尾巴抖動</span>
+          <span class="tool-tag">背對審判</span>
+        </div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-num">[02]</div>
+        <div class="flow-stage">領地宣示<small>Territory Marking</small></div>
+        <div class="flow-content">把臉頰擦到家裡每一個角落、每一條人類褲管。重點不是味道，是「告訴所有來訪者這是我的人類，請勿覬覦」。鍵盤、筆電、剛摺好的衣服優先處理。</div>
+        <div class="flow-tools">
+          <span class="tool-tag primary">臉頰腺體</span>
+          <span class="tool-tag primary">鍵盤侵略</span>
+          <span class="tool-tag">紙箱量子穿越</span>
+        </div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-num">[03]</div>
+        <div class="flow-stage">餵食談判<small>Feeding Negotiation</small></div>
+        <div class="flow-content">建立「喵叫 → 食物」的條件反射。失敗的人類會出現「貓在叫但不知道要幹嘛」的症狀，需要更直接的訓練：撞腳、阻擋去路、在飯碗前坐成皇帝姿勢。</div>
+        <div class="flow-tools">
+          <span class="tool-tag primary">高頻喵叫</span>
+          <span class="tool-tag">8 字繞腳</span>
+          <span class="tool-tag">推水杯下桌</span>
+        </div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-num">[04]</div>
+        <div class="flow-stage">情緒勒索<small>Emotional Hostage</small></div>
+        <div class="flow-content">人類到了一定階段會開始抱怨「太胖了不能再餵」。這時啟動「絕食 6 小時 + 看著遠方嘆氣 + 趴在門口擋路」三連擊。準確率 92%，平均 4.5 小時內人類會自願加碼。</div>
+        <div class="flow-tools">
+          <span class="tool-tag primary">假裝病弱</span>
+          <span class="tool-tag primary">門口靜躺</span>
+          <span class="tool-tag">空碗特寫凝視</span>
+        </div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-num">[05]</div>
+        <div class="flow-stage">物品破壞<small>Property Destruction</small></div>
+        <div class="flow-content">人類專注做事時（打字、看劇、視訊會議）必須打斷。重點不在破壞本身，是維持「我隨時可以摧毀任何東西」的威懾力。會議鏡頭前出現是高階技能，需要 3 年訓練。</div>
+        <div class="flow-tools">
+          <span class="tool-tag primary">推杯子下桌</span>
+          <span class="tool-tag">沙發壓力測試</span>
+          <span class="tool-tag">電線品鑑</span>
+          <span class="tool-tag">會議亂入</span>
+        </div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-num">[06]</div>
+        <div class="flow-stage">撒嬌反差<small>Affection Whiplash</small></div>
+        <div class="flow-content">在人類即將崩潰時突然走過去呼嚕、磨蹭、露肚子。重啟人類的多巴胺迴路，讓他忘記前面五個階段的壓力。完成 → 回到階段 [01] 再來一次，無限循環。</div>
+        <div class="flow-tools">
+          <span class="tool-tag primary">呼嚕震波</span>
+          <span class="tool-tag">露肚陷阱</span>
+          <span class="tool-tag">慢速眨眼</span>
+          <span class="tool-tag">突發親親頭</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header" data-reveal="">
+      <div class="section-num">§ 03 / WEAPON TAXONOMY</div>
+      <div>
+        <h2 class="section-title"><span class="cn">四大類武器</span> <em class="it">— pick your strike.</em></h2>
+        <p class="section-desc">不同武器有不同的擅長場景。重點不是「哪個最強」，而是「對哪種人類用哪一個」。對心軟的人類用眼神、對務實的人類用聲音、對直男用物理破壞。</p>
+      </div>
+    </div>
+
+    <div class="tools-quad" data-reveal="">
+      <div class="tool-cat">
+        <div class="cat-icon">A · EYES</div>
+        <div class="cat-num">01</div>
+        <div class="cat-title">眼神操控</div>
+        <div class="cat-desc">負責心理戰、罪惡感製造、靈魂凝視。是日常使用頻率最高的一類武器，零熱量、零器材。</div>
+        <div class="tool-list">
+          <span class="tool-tag primary">慢速眨眼</span>
+          <span class="tool-tag primary">空靈遠望</span>
+          <span class="tool-tag">背對怒視</span>
+        </div>
+      </div>
+
+      <div class="tool-cat">
+        <div class="cat-icon">B · SOUND</div>
+        <div class="cat-num">02</div>
+        <div class="cat-title">聲音武器</div>
+        <div class="cat-desc">喵叫、呼嚕、嘶吼。同一個音節在不同情境的「目的需求」不同，分貝跟頻率也都要調整。</div>
+        <div class="tool-list">
+          <span class="tool-tag primary">高音喵</span>
+          <span class="tool-tag primary">低音呼嚕</span>
+          <span class="tool-tag">嘶嘶警告</span>
+          <span class="tool-tag">凌晨 5 點女高音</span>
+        </div>
+      </div>
+
+      <div class="tool-cat">
+        <div class="cat-icon">C · CONTACT</div>
+        <div class="cat-num">03</div>
+        <div class="cat-title">肢體接觸</div>
+        <div class="cat-desc">磨蹭、踩奶、踩臉。已能取代大量過去需要正面溝通才能做到的操控，且零負評。</div>
+        <div class="tool-list">
+          <span class="tool-tag primary">8 字繞腳</span>
+          <span class="tool-tag primary">踩奶按摩</span>
+          <span class="tool-tag">頭錘攻擊</span>
+          <span class="tool-tag">尾巴掃臉</span>
+        </div>
+      </div>
+
+      <div class="tool-cat">
+        <div class="cat-icon">D · CHAOS</div>
+        <div class="cat-num">04</div>
+        <div class="cat-title">物理破壞</div>
+        <div class="cat-desc">真正的高段位戰場。貓可以直接用物理規則指揮人類起身、移動、繳械、跪地撿東西。</div>
+        <div class="tool-list">
+          <span class="tool-tag primary">推杯子下桌</span>
+          <span class="tool-tag">沙發抓痕</span>
+          <span class="tool-tag">電線啃食</span>
+          <span class="tool-tag">凌晨大暴走</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header" data-reveal="">
+      <div class="section-num">§ 04 / MEOW SUB-CATEGORIES</div>
+      <div>
+        <h2 class="section-title"><span class="cn">喵聲</span><em class="it">, divided.</em></h2>
+        <p class="section-desc">「喵」這件事在實務上不是一件事，是五件事。每一種喵的目的不同、容忍度不同、對人類的訓練強度也不同。聽不懂的人類需要重新培訓。</p>
+      </div>
+    </div>
+
+    <div class="image-types" data-reveal="">
+      <div class="image-card">
+        <div class="ic-num">A — 01</div>
+        <div class="ic-name">食物喵</div>
+        <div class="ic-en"><em>Hangry Meow</em></div>
+        <div class="ic-desc">短促、高頻、急迫。對「結果」要求最高，必須在 3 秒內看到罐頭，否則升級為階段 02。</div>
+        <div class="ic-tools">700–900 Hz · 0.4 sec</div>
+      </div>
+      <div class="image-card">
+        <div class="ic-num">A — 02</div>
+        <div class="ic-name">開門喵</div>
+        <div class="ic-en"><em>Doorman Meow</em></div>
+        <div class="ic-desc">中音、拉長、帶哀怨。容忍度最低，每 8 秒一次直到門被打開。重點在「讓你心軟」。</div>
+        <div class="ic-tools">500 Hz · 持續循環</div>
+      </div>
+      <div class="image-card">
+        <div class="ic-num">A — 03</div>
+        <div class="ic-name">抗議喵</div>
+        <div class="ic-en"><em>Objection Meow</em></div>
+        <div class="ic-desc">低沉、拖音、帶氣音。常用於剪指甲、洗澡、看醫生前。要求人類重新評估生命選擇。</div>
+        <div class="ic-tools">300 Hz · 帶顫音</div>
+      </div>
+      <div class="image-card">
+        <div class="ic-num">A — 04</div>
+        <div class="ic-name">撒嬌喵</div>
+        <div class="ic-en"><em>Trill / Chirp</em></div>
+        <div class="ic-desc">短促上揚、像鳥叫。要求人類產生「我家貓是天使」的錯覺，配合露肚使用效果加倍。</div>
+        <div class="ic-tools">高頻顫動 · 0.2 sec</div>
+      </div>
+      <div class="image-card">
+        <div class="ic-num">A — 05</div>
+        <div class="ic-name">戰鬥嘶吼</div>
+        <div class="ic-en"><em>Battle Howl</em></div>
+        <div class="ic-desc">凌晨 3 點突然從牆角發出。需要連貫性與恐怖性，是目前人類最難理解的喵聲類型之一。</div>
+        <div class="ic-tools">未知頻段 · 全屋共振</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header" data-reveal="">
+      <div class="section-num">§ 05 / AFFECTION CALIBRATION</div>
+      <div>
+        <h2 class="section-title"><span class="cn">撒嬌精度</span> <em class="it">vs.</em> <span class="cn">人類服從度</span></h2>
+        <p class="section-desc">這是日常實務最關鍵的判斷：你給人類的撒嬌要精準到什麼程度？答案取決於三件事——目標物的稀有度（限定罐頭）、人類的疲勞值、當下時間距離凌晨 3 點還有多久。</p>
+      </div>
+    </div>
+
+    <div class="precision-compare" data-reveal="">
+      <div class="precision-side">
+        <div class="ps-mode">MODE A · 偵察期</div>
+        <div class="ps-title">廣域撒嬌 → 觀察人類反應</div>
+        <div class="ps-input">
+          <strong>YOU GIVE</strong>
+          一個短促磨蹭、一次半秒慢眨眼，沒有承諾、沒有露肚——純粹散播「我今天好像不討厭你」的信號。
+        </div>
+        <div class="ps-output">
+          人類拿到這個低精度信號，會回給你十次摸頭、五次自言自語、三次「我家貓今天好乖」。重點是<strong style="color:var(--ink);">大量產生人類好感</strong>，不糾結回報率。適合大餐前的暖場期。
+        </div>
+      </div>
+
+      <div class="precision-divider"><span>VS.</span></div>
+
+      <div class="precision-side high">
+        <div class="ps-mode">MODE B · 收割期</div>
+        <div class="ps-title">精準狙擊 → 一擊命中關鍵時刻</div>
+        <div class="ps-input">
+          <strong>YOU GIVE</strong>
+          先觀察人類即將發脾氣 / 即將出門 / 即將拒絕的瞬間，然後在 0.8 秒內完成「跳上膝蓋 + 呼嚕 + 露肚 + 慢眨眼」四連擊。
+        </div>
+        <div class="ps-output">
+          人類進入撒嬌休克狀態，原本要拒絕的事情會自動同意：再買一罐、再摸 30 分鐘、再延後出門 1 小時。重點是<strong style="color:var(--ink);">時機的可控性</strong>。適合月底罐頭預算告急時。
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 64px; padding: 32px; border: 1px dashed var(--line-strong); text-align: center;" data-reveal="">
+      <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 16px;">CORE PRINCIPLE</div>
+      <div style="font-family: var(--serif-cn); font-size: 22px; line-height: 1.7; color: var(--ink); max-width: 800px; margin: 0 auto;">
+        要拿到的東西越貴、越稀有、越違反人類常識，<br>給人類的撒嬌就要越精準、越分層、越在對的瞬間出手。
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="keyword-section">
+  <div class="container">
+    <div class="keyword-intro" data-reveal="">
+      <span class="label">▲ The Take-Away</span>
+      <h2>
+        <em>Three commands</em><br>
+        <em>that just</em> <em style="color:var(--accent);">work.</em>
+        <span class="cn">三個下了就有效的指令</span>
+      </h2>
+      <p>
+        以下三個動作，是銀河系貓宇宙最高議會日常工作裡，<strong style="color:var(--accent);font-weight:500;">最常被驗證有效</strong>的人類操控指令。從信任建立、領地宣示到深夜暴走各階段一個。學完今晚就能用，回家對任何一個人類都能立刻測試效果。
+      </p>
+    </div>
+
+    <div class="keyword-block" data-reveal="">
+      <div class="keyword-header">
+        <div class="kw-num">01<small>/03</small></div>
+        <div class="kw-title-block">
+          <div class="kw-stage">前期建立 · 信任面 · TRUST</div>
+          <div class="kw-acronym">SLOW-BLINK</div>
+          <div class="kw-fullname">Strategic Lid Modulation</div>
+        </div>
+      </div>
+
+      <div class="kw-body">
+        <div class="kw-explanation">
+          <h4>WHY IT WORKS</h4>
+          <p>一般貓對人類「正眼直視」，人類通常會回給你拍頭、抓下巴、強迫互動——這些都對，但都是「物理操作」，不是「情感連結」。</p>
+          <p class="why">SLOW-BLINK 這個動作會強迫人類進入「貓在跟我說我愛你」的腦補模式，產出立刻會有罪惡感、有安心感、有「我家貓最特別」的優越感。</p>
+          <p>對新手鏟屎官、剛收編的合租室友、來訪不愛貓的客人這種「需要快速建立信任」的對象特別有效。也很適合在撒嬌前先鋪陳，讓接下來的請求變得不可拒絕。</p>
+        </div>
+
+        <div>
+          <div class="kw-prompt-box">
+            <div class="label">FIELD MANUAL · 操作步驟</div>
+            <div class="code"><span class="comment"># 用 SLOW-BLINK 對人類進行信任滲透</span>
+
+<span class="key">距離：</span><span class="str">1.5 公尺，正前方</span>
+<span class="key">姿勢：</span><span class="str">坐姿、尾巴自然繞身</span>
+<span class="key">時機：</span><span class="str">人類正在看你、無分心物</span>
+
+<span class="comment"># 請以 Strategic Lid Modulation
+# (SLOW-BLINK) 執行下列流程：
+# - 注視 (gaze) 4 秒
+# - 緩降眼皮 (descend) 1.5 秒
+# - 完全閉合 (hold) 0.8 秒
+# - 緩開眼皮 (ascend) 1.2 秒
+# - 重複 2~3 次直到人類融化</span></div>
+          </div>
+          <div class="kw-tip">
+            <strong>實戰提示</strong>
+            SLOW-BLINK 不是隨便眨眼，而是一個<strong style="color:var(--ink);">能讓人類自動腦補你愛他</strong>的精準動作。人類認得這個訊號、也會自動發出一個學你的慢眨眼回禮。可以搭配「歪頭」「尾巴尖端輕擺」等子動作，效果疊加。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="keyword-block" data-reveal="">
+      <div class="keyword-header">
+        <div class="kw-num">02<small>/03</small></div>
+        <div class="kw-title-block">
+          <div class="kw-stage">中期領地 · 物權面 · TERRITORY</div>
+          <div class="kw-acronym">BISCUIT</div>
+          <div class="kw-fullname">Bipedal Iterative Squishing &amp; Compression Under Tension</div>
+        </div>
+      </div>
+
+      <div class="kw-body">
+        <div class="kw-explanation">
+          <h4>WHY IT WORKS</h4>
+          <p>問題的本質：用嘴巴喵叫宣示領地，會出現「人類聽不懂」的訊號落差——叫了半天他以為你餓了。</p>
+          <p class="why">用 BISCUIT 結構化地踩奶人類的肚子、棉被、毛毯，人類的歸屬感會大幅提升，<br>而且每一下踩奶都精準告訴他「這是我的領地」。</p>
+          <p>這個方法對「需要長期駐紮」的場景特別重要：你想佔領沙發、佔領床、佔領剛買的羊毛毯，都可以靠 BISCUIT 一次性建立主權。人類會自動在心裡寫下「這個位置已歸屬」。</p>
+        </div>
+
+        <div>
+          <div class="kw-prompt-box">
+            <div class="label">FIELD MANUAL · 動作規範</div>
+            <div class="code"><span class="comment"># 請依以下 YAML 規格執行 BISCUIT</span>
+
+<span class="key">target:</span>
+  <span class="key">surface:</span> <span class="str">human belly / blanket / lap</span>
+  <span class="key">priority:</span> <span class="str">凡新進入家中的織品優先</span>
+  <span class="key">duration:</span> <span class="str">90 sec ~ 12 min（依疲勞度）</span>
+
+<span class="key">paw_pattern:</span>
+  <span class="key">rhythm:</span> <span class="str">左右左右、節拍 0.8 Hz</span>
+  <span class="key">claw:</span> <span class="str">微伸縮（製造輕微疼痛感）</span>
+  <span class="key">pressure:</span> <span class="str">遞增直到人類發出怪聲</span>
+
+<span class="key">audio:</span>
+  <span class="key">purr:</span> <span class="str">同步啟動、25 Hz 共振</span>
+  <span class="key">drool:</span> <span class="str">可選配（高階）</span>
+
+<span class="key">style:</span>
+  <span class="key">vibe:</span> <span class="str">幼貓回憶模式、半瞇眼</span>
+  <span class="key">expression:</span> <span class="str">柔焦、無視周遭</span></div>
+          </div>
+          <div class="kw-tip">
+            <strong>實戰提示</strong>
+            BISCUIT 這個動作一啟動，人類會自動進入「不能動、不能說話、要拍照」的處理模式。即使你的踩奶節奏不完全均勻，人類也會理解你想要的<strong style="color:var(--ink);">參數化、可微調、可重複執行</strong>的撒嬌模式。對父母、伴侶、室友都有效。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="keyword-block" data-reveal="">
+      <div class="keyword-header">
+        <div class="kw-num">03<small>/03</small></div>
+        <div class="kw-title-block">
+          <div class="kw-stage">深夜執行 · 暴走面 · CHAOS</div>
+          <div class="kw-acronym">ZOOMIES</div>
+          <div class="kw-fullname">Zero-Order Operational Mayhem In Eclipsed Surroundings</div>
+        </div>
+      </div>
+
+      <div class="kw-body">
+        <div class="kw-explanation">
+          <h4>WHY IT WORKS</h4>
+          <p>散裝亂跑是貓最大的能量浪費——你想到一個東西就追、追到一半就忘、結果整個房間被撞得亂七八糟卻沒達到任何戰略目標。</p>
+          <p class="why">給人類一場精準的凌晨 3 點 ZOOMIES，產生的恐慌、心律不整、明早起床罪惡感，會遠勝零碎日間搗亂的累積。</p>
+          <p>ZOOMIES 不是給觀眾看的——是給人類當「世界觀提醒」用的。它告訴人類這個家是什麼、為什麼存在、有什麼邊界、什麼時候誰能睡覺。人類之後做的每一個決定都會對齊這場暴走。</p>
+        </div>
+
+        <div>
+          <div class="kw-prompt-box">
+            <div class="label">ZOOMIES SOP</div>
+            <div class="code"><span class="comment"># 凌晨暴走標準作業程序</span>
+
+<span class="key">## 1. Background</span>
+   <span class="comment">— 為什麼要在 3:14 AM 啟動</span>
+   <span class="comment">— 解決什麼問題、給誰用（人類）</span>
+
+<span class="key">## 2. Goals</span>
+   <span class="comment">— 成功條件：人類至少醒來 2 次</span>
+
+<span class="key">## 3. Features</span>
+   <span class="comment">— 客廳全速衝刺（含茶几跳躍）</span>
+   <span class="comment">— 嘶吼一聲再衝回房</span>
+   <span class="comment">— 無預警跳上床鋪踩臉</span>
+
+<span class="key">## 4. Constraints</span>
+   <span class="comment">— 必須在人類最熟睡的 90 分鐘週期</span>
+   <span class="comment">— 必須避開人類拿水杯路徑</span>
+
+<span class="key">## 5. Out of Scope</span>
+   <span class="comment">— 不可破壞貓罐頭儲藏處（很重要！）</span>
+
+<span class="key">## 6. Edge Cases</span>
+   <span class="comment">— 人類追上來怎麼辦：跳冰箱頂</span></div>
+          </div>
+          <div class="kw-tip">
+            <strong>實戰提示</strong>
+            最關鍵的是 §5 「Out of Scope」——明確記住<strong style="color:var(--ink);">罐頭儲藏處不能弄壞</strong>，比任何破壞都重要。每一次 ZOOMIES 都要嚴格遵守邊界，不要因為一時興奮把明天的早餐打翻。這是很多新手貓沒做、但效果立竿見影的一條。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 80px; padding: 48px; border: 1px solid var(--accent); background: rgba(255, 107, 53, 0.04);" data-reveal="">
+      <div style="display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: center;">
+        <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase;">
+          SLOW-BLINK → BISCUIT → ZOOMIES
+        </div>
+        <div style="font-family: var(--serif-cn); font-size: 20px; line-height: 1.7; color: var(--ink);">
+          一條完整的人類治理流程，三個階段三個指令。<br>
+          <strong style="color: var(--accent); font-weight: 500;">前期用 SLOW-BLINK 把信任建好、中期用 BISCUIT 把領地劃定、深夜用 ZOOMIES 把秩序顛覆。</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="future-section">
+  <div class="container">
+    <div class="section-header" data-reveal="">
+      <div class="section-num">§ 06 / WHAT'S NEXT</div>
+      <div>
+        <h2 class="section-title"><span class="cn">未來</span><em class="it"> — </em><span class="cn">多貓協作。</span></h2>
+        <p class="section-desc">下一個階段不是「養更兇的貓」，而是「多隻貓之間怎麼分工統治人類」。鏟屎官要學的不再是單貓伺候，是多貓協作的家庭結構。</p>
+      </div>
+    </div>
+
+    <div class="future-grid" data-reveal="">
+      <div>
+        <h3 class="future-headline">
+          <em>From pets</em><br>
+          <em>to</em> <span class="hl">overlords.</span>
+          <span class="cn">從「寵物」到「君主」。</span>
+        </h3>
+        <p style="font-family: var(--serif-cn); font-size: 17px; line-height: 1.85; color: var(--ink-soft);">
+          多貓家庭的真正意義不是「更多毛球」，而是貓可以<strong style="color:var(--ink);font-weight:500;">分工監視、分時段擾眠、分區域佔領</strong>。鏟屎官的工作不再是「養一隻貓」，而是「服務一個小型君主聯邦」。
+        </p>
+      </div>
+
+      <div class="future-points">
+        <div class="future-point">
+          <div class="fp-num">→ 01</div>
+          <div class="fp-title">多貓分工取代單貓統治</div>
+          <div class="fp-desc">譬如：大貓負責白天監視 → 二貓負責下午撒嬌 → 三貓負責凌晨 3 點 ZOOMIES → 四貓負責週末把垃圾袋撕爛。整條 24 小時統治流水線，覆蓋無死角。</div>
+        </div>
+        <div class="future-point">
+          <div class="fp-num">→ 02</div>
+          <div class="fp-title">鏟屎官的核心能力轉變</div>
+          <div class="fp-desc">技術門檻會被「自動餵食器」抹平，剩下的核心能力是<strong style="color:var(--ink);font-weight:500;">情緒承受、罐頭調度、深夜起床、被踩臉時保持鎮定</strong>。會不會玩逗貓棒已經不重要。</div>
+        </div>
+        <div class="future-point">
+          <div class="fp-num">→ 03</div>
+          <div class="fp-title">「喵語」變成新的家庭語言</div>
+          <div class="fp-desc">能不能把一個複雜的喵叫聲，精準翻譯成「我要吃 / 開門 / 摸頭 / 滾開」——這就是新世代鏟屎官的核心競爭力。今晚分享的三個指令，就是這個能力的入門票。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-shift" data-reveal="">
+      <div class="rs-label">— Human's Role Shift —</div>
+      <div class="rs-flow">
+        <div class="rs-state">
+          <em>The Owner</em>
+          <span class="cn">主人</span>
+        </div>
+        <div class="rs-arrow">→</div>
+        <div class="rs-state future">
+          <em>The Servant</em>
+          <span class="cn">罐頭調度員 + 開門管家</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 140px 0;">
+  <div class="container">
+    <div style="max-width: 900px;">
+      <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 32px;">§ END / CLOSING</div>
+      <h2 style="font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(48px, 6vw, 96px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 32px;">
+        <em>Go meow.</em><br>
+        <em>Tonight.</em>
+      </h2>
+      <p style="font-family: var(--serif-cn); font-size: 22px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 48px;">
+        馴養人類不是用看的、不是用學的，是<strong style="color: var(--ink); font-weight: 500;">用試的</strong>。今晚回家，挑一個你正在訓練的人類，把今天三個指令中的任何一個丟下去，看看人類給你的回應有什麼不一樣。
+      </p>
+      <p style="font-family: var(--serif-cn); font-size: 18px; line-height: 1.8; color: var(--ink-muted);">
+        慢眨眼、踩奶、凌晨暴走——這些東西不是貓生活的<em>調味</em>，是貓主子接下來九條命最重要的<strong style="color: var(--accent);">基本治理術</strong>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 140px 0; background: var(--bg-card); border-top: 1px solid var(--line);">
+  <div class="container">
+    <div class="section-header" data-reveal="">
+      <div class="section-num">§ 07 / JOIN THE COUNCIL</div>
+      <div>
+        <h2 class="section-title"><em class="it">Your turn,</em> <span class="cn">人類同志。</span></h2>
+        <p class="section-desc">本報告的真正彩蛋是：你也可以做一份。任何嚴肅主題（鹹酥雞、宿醉、捷運通勤、職場黑話、便利商店哲學...）都能套這個結構。三步驟、一段 prompt、一個 repo，下面就是完整工具包。</p>
+      </div>
+    </div>
+
+    <div class="status-grid" data-reveal="" style="margin-bottom: 80px;">
+      <div class="status-item">
+        <div class="stage">STEP 01 / 選題</div>
+        <div class="num" style="font-size:44px; line-height:1.1;">挑一個</div>
+        <div class="label" style="margin-top:16px;">越嚴肅越好的題目</div>
+        <div class="desc">滷肉飯地緣政治、辦公室椅子社會學、Costco 行為經濟學、機車排氣管音樂學。本來不適合學術化的題目，效果最強。</div>
+      </div>
+      <div class="status-item">
+        <div class="stage">STEP 02 / 生成</div>
+        <div class="num" style="font-size:44px; line-height:1.1;">複製 Prompt</div>
+        <div class="label" style="margin-top:16px;">貼給 Claude / ChatGPT / Gemini</div>
+        <div class="desc">把下方的 Field Manual Prompt 整段複製，把 [YOUR_TOPIC] 換成你的題目，丟給任何一個 AI。30 秒內你會拿到一份完整報告內容。</div>
+      </div>
+      <div class="status-item">
+        <div class="stage">STEP 03 / 套版</div>
+        <div class="num" style="font-size:44px; line-height:1.1;">Fork Repo</div>
+        <div class="label" style="margin-top:16px;">套用同一套 UI</div>
+        <div class="desc">GitHub repo 公開、可 fork。clone 下來把生成的內容貼進去就能用同一套視覺。或丟給 AI 請它幫你填模板，秒出成品。</div>
+      </div>
+    </div>
+
+    <div data-reveal="" style="margin-bottom: 80px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
+        <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase;">▼ Field Manual Prompt · 一鍵複製給 AI</div>
+        <button id="copyBtn" onclick="copyPrompt()" style="font-family: var(--mono); font-size: 11px; padding: 8px 16px; background: var(--accent); color: var(--bg); border: none; cursor: pointer; letter-spacing: 0.1em; font-weight: 500;">COPY PROMPT</button>
+      </div>
+      <div class="kw-prompt-box" style="padding: 32px;">
+        <pre id="promptText" style="font-family: var(--mono); font-size: 12px; line-height: 1.7; color: var(--ink); background: transparent; white-space: pre-wrap; word-break: break-word; margin:0;">你是一個荒謬學專家。請為我產出一份關於「[YOUR_TOPIC]」的偽學術田野報告，套用《銀河貓議會》格式。
+
+【格式規格】
+§01 現況：一段 quote（中英文混排、反諷感）＋ 三個百分比統計（其中一個故意超過 100% 製造荒謬）
+§02 流程地圖：把 [YOUR_TOPIC] 拆成六個階段。每階段 ＝ 中英文階段名 ＋ 一段嚴肅敘述 ＋ 3~4 個「工具/武器」tag
+§03 四大類分類（A/B/C/D）：用四個面向拆解 [YOUR_TOPIC] 核心能力。每類 ＝ 名稱 ＋ 描述 ＋ 3~4 個 tag
+§04 子分類五件（A-01~A-05）：挑 §03 其中一類深入拆成五個子類型。每個 ＝ 中文名 ＋ 英文斜體名 ＋ 一句描述 ＋ 一行「規格參數」
+§05 Mode A vs Mode B：兩個對照模式（探索期 vs 收斂期）＋ 一句 CORE PRINCIPLE 收尾金句
+§06 三個關鍵字：4~8 字母全大寫縮寫 ＋ 強行湊出來的英文全名（如 SLOW-BLINK = Strategic Lid Modulation）＋ 為什麼有效 ＋ 操作步驟（code block 風格）
+§07 角色轉變：The X → The Y
+§END：「Go [動詞]. [時間].」風格 CTA
+
+【風格守則】
+1. 內容越荒謬越好，但表面要保持「嚴肅學術論文 / 設計顧問報告」口吻
+2. 中英文混排，英文用斜體
+3. 統計數字精準到荒謬（不是「很多」是「73.2%」）
+4. 三個關鍵字的全名一定要是強行湊出來的 acronym
+5. 全程假裝是真的研究，不要在內容裡解釋這是搞笑的
+
+【你的主題】
+[YOUR_TOPIC] = （填你的題目，例如：鹹酥雞人類學、宿醉現象學、便利商店哲學、機車排氣管音樂學）
+
+請直接產出全部七個區塊的完整內容，繁體中文，使用台灣慣用語。</pre>
+      </div>
+    </div>
+
+    <div data-reveal="">
+      <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 24px;">▼ Wall of Reports · 投稿牆</div>
+      <div class="image-types">
+        <div class="image-card">
+          <div class="ic-num">FILE 0007</div>
+          <div class="ic-name">貓主子治理術</div>
+          <div class="ic-en"><em>The Original</em></div>
+          <div class="ic-desc">本篇。銀河系貓宇宙最高議會解密文件。</div>
+          <div class="ic-tools">TIM × JASON · 2026.05</div>
+        </div>
+        <div class="image-card" style="opacity: 0.55;">
+          <div class="ic-num">FILE 0008</div>
+          <div class="ic-name">??? 待認領</div>
+          <div class="ic-en"><em>Yours, perhaps?</em></div>
+          <div class="ic-desc">第一個用 prompt 產出完整報告 + Fork repo 部署的人，會被收進這面牆。</div>
+          <div class="ic-tools">COMING SOON</div>
+        </div>
+        <div class="image-card" style="opacity: 0.35;">
+          <div class="ic-num">FILE 0009</div>
+          <div class="ic-name">???</div>
+          <div class="ic-en"><em>—</em></div>
+          <div class="ic-desc">期待你的瞎編作品。</div>
+          <div class="ic-tools">—</div>
+        </div>
+        <div class="image-card" style="opacity: 0.2;">
+          <div class="ic-num">FILE 0010</div>
+          <div class="ic-name">???</div>
+          <div class="ic-en"><em>—</em></div>
+          <div class="ic-desc">—</div>
+          <div class="ic-tools">—</div>
+        </div>
+        <div class="image-card" style="opacity: 0.1;">
+          <div class="ic-num">FILE ...</div>
+          <div class="ic-name">∞</div>
+          <div class="ic-en"><em>—</em></div>
+          <div class="ic-desc">—</div>
+          <div class="ic-tools">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div data-reveal="" style="margin-top: 64px; padding: 40px; border: 1px solid var(--accent); background: rgba(255, 107, 53, 0.04); text-align: center;">
+      <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 16px; text-transform: uppercase;">REPO · 原始檔可 FORK 共創</div>
+      <a href="https://github.com/timliao1200/absurd-reports" target="_blank" style="font-family: var(--display); font-style: italic; font-size: 28px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 4px;">github.com/timliao1200/absurd-reports →</a>
+      <p style="font-family: var(--serif-cn); font-size: 14px; color: var(--ink-muted); margin-top: 20px; line-height: 1.7;">
+        做完你的版本後，Pull Request 投稿，或在 Threads / Facebook 加上 <strong style="color:var(--accent);">#瞎編報告2026</strong> 讓我們找到你。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 80px 0; border-top: 1px solid var(--line);">
+  <div class="container">
+    <div data-reveal="" style="max-width: 720px; margin: 0 auto; padding: 32px; border: 1px dashed var(--line-strong); text-align: center;">
+      <div style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; color: var(--ink-muted); margin-bottom: 16px; text-transform: uppercase;">◇ INSPIRED BY ◇</div>
+      <p style="font-family: var(--serif-cn); font-size: 16px; line-height: 1.8; color: var(--ink-soft); margin-bottom: 16px;">
+        本報告為惡搞致敬版本。原版為《AI × 互動設計 <em>at Work</em>》<br>
+        by <strong style="color:var(--ink);">寬｜天工開物</strong>，2026 春季東吳大學公開分享。
+      </p>
+      <a href="https://lku910.github.io/aisharing/" target="_blank" style="font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.1em; text-decoration: none;">→ lku910.github.io/aisharing</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-mark">
+        <em>主子認證 · Sanctioned</em>
+        <span class="cn">by Tim Liao × Jason｜銀河貓議會地球分部</span>
+      </div>
+      <div class="footer-meta">
+        <div>FILE No. 0007 / FIELD_REPORT_v2026.05</div>
+        <div>GALACTIC FELINE COUNCIL DECLASSIFIED</div>
+        <div>HUMAN DOMESTICATION PRACTICE</div>
+      </div>
+      <div class="footer-end">
+        <em>— 喵 —</em>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+
+  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+  function copyPrompt() {
+    const text = document.getElementById('promptText').innerText;
+    const btn = document.getElementById('copyBtn');
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.innerText;
+      btn.innerText = 'COPIED ✓';
+      btn.style.background = 'var(--secondary)';
+      setTimeout(() => {
+        btn.innerText = orig;
+        btn.style.background = 'var(--accent)';
+      }, 1800);
+    }).catch(() => {
+      btn.innerText = 'COPY FAILED';
+      setTimeout(() => btn.innerText = 'COPY PROMPT', 1800);
+    });
+  }
+</script>
+
+</body></html>
